@@ -1,0 +1,51 @@
+[
+    {
+        "disease": "Type 2 Diabetes",
+        "tests": [
+            {"name": "Fasting Blood Sugar", "cost": 150, "type": "essential"},
+            {"name": "HbA1c Test", "cost": 500, "type": "essential"},
+            {"name": "Lipid Profile", "cost": 600, "type": "optional"}
+        ]
+    },
+    {
+        "disease": "Hypertension (High Blood Pressure)",
+        "tests": [
+            {"name": "Blood Pressure Monitoring", "cost": 100, "type": "essential"},
+            {"name": "ECG (Electrocardiogram)", "cost": 500, "type": "essential"},
+            {"name": "Kidney Function Test (BUN/Creatinine)", "cost": 600, "type": "optional"}
+        ]
+    },
+    {
+        "disease": "Anemia",
+        "tests": [
+            {"name": "Complete Blood Count (CBC)", "cost": 400, "type": "essential"},
+            {"name": "Iron Studies (Serum Iron, TIBC, Ferritin)", "cost": 800, "type": "essential"},
+            {"name": "Vitamin B12 / Folate Levels", "cost": 1200, "type": "optional"}
+        ]
+    },
+    {
+        "disease": "Hypothyroidism",
+        "tests": [
+            {"name": "TSH (Thyroid Stimulating Hormone)", "cost": 400, "type": "essential"},
+            {"name": "Free T4", "cost": 400, "type": "essential"},
+            {"name": "Thyroid Antibodies (TPO)", "cost": 1000, "type": "optional"}
+        ]
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "tests": [
+            {"name": "Lipid Profile", "cost": 600, "type": "essential"},
+            {"name": "ECG", "cost": 500, "type": "essential"},
+            {"name": "Treadmill Test (Stress Test)", "cost": 2500, "type": "optional"},
+            {"name": "Echocardiogram", "cost": 3000, "type": "optional"}
+        ]
+    },
+    {
+        "disease": "General/Preventive",
+        "tests": [
+            {"name": "Comprehensive Metabolic Panel", "cost": 1000, "type": "essential"},
+            {"name": "Complete Blood Count (CBC)", "cost": 400, "type": "essential"},
+            {"name": "Vitamin D Test", "cost": 1200, "type": "optional"}
+        ]
+    }
+]

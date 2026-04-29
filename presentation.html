@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCheck AI Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #F8FAFC; /* Light gray background matching UI */
+            color: #1E293B; /* Dark slate text */
+            overflow: hidden;
+        }
+
+        .slider {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            position: relative;
+        }
+
+        /* Branding styles */
+        .title {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6B46C1, #3182CE); /* Purple to Blue matching logo */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #64748B;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        h2.header {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 2.5rem;
+            align-self: flex-start;
+            padding-left: 5vw;
+            border-left: 6px solid #6B46C1;
+            line-height: 1.1;
+        }
+
+        .content {
+            width: 90vw;
+            max-width: 1200px;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        /* Grid layouts for specific slides */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .card {
+            background: #FFFFFF;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #6B46C1;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        ul li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #3182CE;
+        }
+
+        /* Placeholder image style */
+        .img-placeholder {
+            width: 100%;
+            max-width: 900px;
+            height: 500px;
+            background: #F1F5F9;
+            border: 2px dashed #CBD5E1;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            font-size: 1.2rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .img-preview {
+            max-width: 100%;
+            max-height: 65vh;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 1px solid #E2E8F0;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            color: #475569;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        button:hover {
+            background: #F8FAFC;
+            color: #6B46C1;
+            border-color: #6B46C1;
+            box-shadow: 0 6px 12px rgba(107, 70, 193, 0.15);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #6B46C1, #3182CE);
+            width: 0%;
+            transition: width 0.4s ease;
+            z-index: 100;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            color: #94A3B8;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="slider" id="slider">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide">
+            <h1 class="title">SmartCheck AI</h1>
+            <p class="subtitle">Intelligent Medical Triage & Budget-Optimized Diagnostics</p>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide">
+            <h2 class="header">Problem Statement</h2>
+            <div class="content grid-2">
+                <div class="card">
+                    <h3>The Information Gap</h3>
+                    <p>Self-diagnosis via search engines often leads to extreme anxiety, misinformation, and unnecessary clinical visits.</p>
+                </div>
+                <div class="card">
+                    <h3>Financial Inefficiency</h3>
+                    <p>Expensive diagnostic tests are frequently ordered blindly without proper prioritization, leading to significant financial burden on patients.</p>
+                </div>
+                <div class="card" style="grid-column: span 2;">
+                    <h3>Lack of Context</h3>
+                    <p>Static health questionnaires fail to capture the nuanced, dynamic nature of patient symptoms, making accurate preliminary triage difficult.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Solution -->
+        <div class="slide">
+            <h2 class="header">Our Solution</h2>
+            <div class="content card">
+                <ul>
+                    <li><strong>Dynamic Conversational Triage:</strong> An empathetic AI that asks targeted follow-up questions tailored to your specific symptoms.</li>
+                    <li><strong>Clinical Differential Diagnosis:</strong> Utilizes advanced reasoning models to weigh supporting and contradicting symptoms.</li>
+                    <li><strong>Budget-Aware Recommendations:</strong> Prioritizes diagnostic lab tests by classifying them as "Essential" or "Optional" based strictly on the user's financial budget.</li>
+                    <li><strong>Secure Session Management:</strong> Allows users to securely retain their consultation history across multiple encounters.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Tech Stack -->
+        <div class="slide">
+            <h2 class="header">Technology Stack</h2>
+            <div class="content grid-2">
+                <div class="card">
+                    <h3>Frontend Interface</h3>
+                    <ul>
+                        <li>Streamlit (Python-based Web UI)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Core Logic & LLM</h3>
+                    <ul>
+                        <li>Python 3</li>
+                        <li>LangChain Framework</li>
+                        <li>OpenRouter (GPT-4o-mini)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Knowledge Retrieval</h3>
+                    <ul>
+                        <li>FAISS (Vector Database)</li>
+                        <li>HuggingFace Embeddings</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Data Persistence</h3>
+                    <ul>
+                        <li>SQLite Database</li>
+                        <li>Session/State Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Architecture -->
+        <div class="slide">
+            <h2 class="header">System Architecture</h2>
+            <div class="content card">
+                <p style="margin-bottom: 1.5rem;">SmartCheck AI operates on a strictly structured Multi-Agent framework:</p>
+                <ul>
+                    <li><strong>Intake Agent:</strong> Manages chat logic, applies pediatric safety (< 5 yrs), and enforces symptom completion limits.</li>
+                    <li><strong>Reasoning Agent:</strong> Uses RAG context + conversational history to output strict JSON differential diagnoses.</li>
+                    <li><strong>Risk Agent:</strong> A deterministic parser safely handling LLM JSON payloads.</li>
+                    <li><strong>Diagnostic Agent:</strong> Maps diseases to standard clinical tests (e.g., CBC, CRP), utilizing LLM fallback for missing data.</li>
+                    <li><strong>Budget Agent:</strong> Applies mathematical greedy algorithms to fit tests into the user's specific INR budget.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Workflow -->
+        <div class="slide">
+            <h2 class="header">Application Workflow</h2>
+            <div class="content grid-2">
+                <div class="card">
+                    <h3>1. User Onboarding</h3>
+                    <p>User logs in securely, creating a profile (Age, Gender) enabling persistent history tracking via session IDs.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Adaptive Triage</h3>
+                    <p>The AI asks exactly one symptom-specific follow-up question at a time until sufficient diagnostic data is gathered.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Context Analysis</h3>
+                    <p>Financial budget is dynamically extracted from chat. Symptoms are vectorized and matched against the FAISS medical knowledge base.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Report Generation</h3>
+                    <p>Final differential diagnosis is presented, followed by essential lab tests optimized strictly to the patient's budget limits.</p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">❮ Prev</button>
+        <button onclick="nextSlide()">Next ❯</button>
+    </div>
+
+    <div class="slide-number" id="slideNumber">1 / 6</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slider = document.getElementById('slider');
+        const progressBar = document.getElementById('progressBar');
+        const slideNumber = document.getElementById('slideNumber');
+        const totalSlides = slides.length;
+
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            
+            // Update Progress Bar
+            const progress = ((currentSlide) / (totalSlides - 1)) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Update Slide Number
+            slideNumber.innerText = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlider();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlider();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>

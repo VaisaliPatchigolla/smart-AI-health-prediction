@@ -1,0 +1,32 @@
+[
+    {
+        "disease": "Type 2 Diabetes",
+        "symptoms": ["increased thirst", "frequent urination", "fatigue", "blurred vision", "unexplained weight loss"],
+        "risk_factors": ["obesity", "family history", "sedentary lifestyle", "age over 45"],
+        "description": "A chronic condition that affects the way the body processes blood sugar (glucose)."
+    },
+    {
+        "disease": "Hypertension (High Blood Pressure)",
+        "symptoms": ["headaches", "shortness of breath", "nosebleeds", "dizziness"],
+        "risk_factors": ["high sodium diet", "stress", "obesity", "smoking", "family history"],
+        "description": "A condition in which the force of the blood against the artery walls is too high."
+    },
+    {
+        "disease": "Anemia",
+        "symptoms": ["fatigue", "weakness", "pale skin", "chest pain", "cold hands and feet"],
+        "risk_factors": ["iron deficiency", "vitamin B12 deficiency", "chronic diseases", "menstruation"],
+        "description": "A condition in which you lack enough healthy red blood cells to carry adequate oxygen to your body's tissues."
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": ["fatigue", "weight gain", "cold intolerance", "dry skin", "constipation"],
+        "risk_factors": ["female gender", "age over 60", "family history of thyroid disease", "autoimmune disease"],
+        "description": "A condition in which the thyroid gland doesn't produce enough of certain crucial hormones."
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": ["chest pain", "shortness of breath", "fatigue", "heart attack"],
+        "risk_factors": ["high cholesterol", "high blood pressure", "smoking", "diabetes", "obesity"],
+        "description": "Narrowing or blockage of the coronary arteries, usually caused by atherosclerosis."
+    }
+]
